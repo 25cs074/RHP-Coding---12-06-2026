@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+public class Main {
+
+    static final int LIMIT = 200000;
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+        int q = sc.nextInt();
+
+        int[] diff = new int[LIMIT + 2];
+
+        // Mark ranges
+        for (int i = 0; i < n; i++) {
+            int start = sc.nextInt();
+            int end = sc.nextInt();
+
+            diff[start]++;
+            diff[end + 1]--;
+        }
+
+        int[] validCount = new int[LIMIT + 1];
+
+        int active = 0;
+        for (int i = 1; i <= LIMIT; i++) {
+            active += diff[i];
+
+            validCount[i] = validCount[i - 1];
+
+            if (active >= k) {
+                validCount[i]++;
+            }
+        }
+
+        StringBuilder ans = new StringBuilder();
+
+        while (q-- > 0) {
+            int left = sc.nextInt();
+            int right = sc.nextInt();
+
+            ans.append(validCount[right] - validCount[left - 1])
+               .append("\n");
+        }
+
+        System.out.print(ans);
+    }
+}
